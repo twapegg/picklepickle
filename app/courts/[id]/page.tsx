@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ChevronLeft, Clock, Phone, ExternalLink, ArrowRight, TableProperties } from 'lucide-react';
 import { Court, Slot } from '@/types';
 
 const Map = dynamic(() => import('@/components/Map'), { ssr: false });
@@ -29,10 +30,10 @@ export default function CourtDetailPage({ params }: { params: Promise<{ id: stri
 
   if (!venue) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-16 text-center text-ink-tertiary">
-        <p className="text-4xl mb-3">🏓</p>
+      <div className="max-w-2xl mx-auto px-4 py-16 text-center text-ink-tertiary flex flex-col items-center gap-3">
+        <TableProperties size={36} className="opacity-40" />
         <p className="text-sm">Court not found.</p>
-        <Link href="/" className="text-accent text-sm mt-4 block">← Back to courts</Link>
+        <Link href="/" className="text-accent text-sm flex items-center gap-1"><ChevronLeft size={14} />Back to courts</Link>
       </div>
     );
   }
@@ -77,7 +78,7 @@ export default function CourtDetailPage({ params }: { params: Promise<{ id: stri
           href="/"
           className="absolute top-3 left-3 bg-black/40 text-white rounded-pill w-9 h-9 flex items-center justify-center text-base backdrop-blur-sm"
         >
-          ←
+          <ChevronLeft size={18} />
         </Link>
       </div>
 
@@ -116,12 +117,12 @@ export default function CourtDetailPage({ params }: { params: Promise<{ id: stri
         {/* Hours + contact */}
         <div className="mt-4 space-y-2">
           <div className="flex items-center gap-2 text-sm text-ink-secondary">
-            <span className="text-base">🕐</span>
+            <Clock size={15} className="shrink-0 text-ink-tertiary" />
             <span>{venue.openHours}</span>
           </div>
           {venue.contact && (
             <div className="flex items-center gap-2 text-sm">
-              <span className="text-base">📞</span>
+              <Phone size={15} className="shrink-0 text-ink-tertiary" />
               <a href={`tel:${venue.contact}`} className="text-accent font-medium">
                 {venue.contact}
               </a>
@@ -149,7 +150,7 @@ export default function CourtDetailPage({ params }: { params: Promise<{ id: stri
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-accent text-white rounded-pill px-6 py-3 text-sm font-medium hover:bg-accent-hover transition-colors"
             >
-              Open Facebook Page →
+              Open Facebook Page <ExternalLink size={13} />
             </a>
           </div>
         )}
@@ -236,7 +237,7 @@ export default function CourtDetailPage({ params }: { params: Promise<{ id: stri
                   onClick={handleReserve}
                   className="h-11 bg-accent text-white rounded-pill px-6 font-medium text-sm hover:bg-accent-hover active:scale-95 transition-all shrink-0"
                 >
-                  Reserve →
+                  Reserve <ArrowRight size={14} />
                 </button>
               </div>
             ) : (

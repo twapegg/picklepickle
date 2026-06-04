@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
 import Link from 'next/link';
+import { ChevronLeft, PartyPopper, ArrowRight } from 'lucide-react';
 
 function fmt12(time: string) {
   const [h, m] = time.split(':').map(Number);
@@ -32,7 +33,7 @@ function ReserveForm() {
     return (
       <div className="text-center py-16 text-ink-tertiary">
         <p className="text-sm">Invalid reservation link.</p>
-        <Link href="/" className="text-accent text-sm mt-2 block">← Home</Link>
+        <Link href="/" className="text-accent text-sm mt-2 flex items-center gap-1 justify-center"><ChevronLeft size={14} />Home</Link>
       </div>
     );
   }
@@ -40,7 +41,7 @@ function ReserveForm() {
   if (submitted) {
     return (
       <div className="max-w-sm mx-auto px-4 py-16 text-center">
-        <div className="text-6xl mb-4">🎉</div>
+        <div className="mb-4 flex justify-center"><PartyPopper size={52} className="text-accent" /></div>
         <h1 className="text-2xl font-medium text-ink-primary mb-2">You&apos;re booked!</h1>
         <p className="text-ink-secondary text-sm mb-6">
           Slot reserved at <strong className="text-ink-primary">{venue.name}</strong>. The owner will confirm via call or message.
@@ -103,8 +104,8 @@ function ReserveForm() {
 
   return (
     <div className="max-w-sm mx-auto px-4 py-8">
-      <Link href={`/courts/${venueId}`} className="text-accent text-sm mb-6 block">
-        ← Back to {venue.name}
+      <Link href={`/courts/${venueId}`} className="text-accent text-sm mb-6 flex items-center gap-1">
+        <ChevronLeft size={14} />Back to {venue.name}
       </Link>
 
       <h1 className="text-xl font-medium text-ink-primary mb-1">Reserve a Slot</h1>
@@ -158,7 +159,7 @@ function ReserveForm() {
           type="submit"
           className="w-full h-11 bg-accent text-white rounded-pill text-sm font-medium mt-2 hover:bg-accent-hover active:scale-95 transition-all"
         >
-          Confirm Reservation →
+          Confirm Reservation <ArrowRight size={14} className="inline" />
         </button>
       </form>
     </div>

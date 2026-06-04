@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useApp } from '@/context/AppContext';
 import { Booking, BookingStatus } from '@/types';
+import { Check, ClipboardList } from 'lucide-react';
 
 function fmt12(time: string) {
   const [h, m] = time.split(':').map(Number);
@@ -88,7 +89,7 @@ function BookingCard({ booking }: { booking: Booking }) {
               ? 'bg-green-50 text-green-700 border border-green-200'
               : 'bg-accent-subtle text-accent-text border border-accent-subtle-border'
           }`}>
-            {isPaid ? '✓ Paid' : 'Payment Pending'}
+            {isPaid ? <><Check size={11} className="inline" /> Paid</> : 'Payment Pending'}
           </span>
 
           <div className="flex items-center gap-2">
@@ -192,7 +193,7 @@ export default function BookingsPanel({ venueId }: { venueId: string }) {
       {/* Booking list */}
       {visible.length === 0 ? (
         <div className="text-center py-12 text-ink-tertiary">
-          <p className="text-3xl mb-2">📋</p>
+          <ClipboardList size={36} className="opacity-40 mb-2" />
           <p className="text-sm">No {tab === 'all' ? '' : tab} bookings yet</p>
         </div>
       ) : (

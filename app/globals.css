@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  /* Accent palette — Court green */
+  --color-accent: #16A34A;
+  --color-accent-hover: #15803D;
+  --color-accent-light: #4ADE80;
+  --color-accent-subtle: #F0FDF4;
+  --color-accent-subtle-border: #BBF7D0;
+  --color-accent-text: #166534;
+  --color-accent-text-dark: #14532D;
+
+  /* Surface palette */
+  --color-surface-primary: #FFFFFF;
+  --color-surface-secondary: #F9F8F5;
+  --color-surface-subtle: #F1EFE8;
+
+  /* Ink (text) */
+  --color-ink-primary: #1A1A18;
+  --color-ink-secondary: #5F5E5A;
+  --color-ink-tertiary: #888780;
+
+  /* Border */
+  --color-border: #E8E6DE;
+
+  /* Radius */
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* Font */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #F9F8F5;
+  color: #1A1A18;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leaflet-container {
+  z-index: 0;
+}
